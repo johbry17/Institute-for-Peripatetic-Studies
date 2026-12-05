@@ -187,6 +187,40 @@ ul { list-style: none; }
   letter-spacing: 0.04em;
 }
 
+/* Light title-page treatment for the homepage companions */
+.title-page-header {
+  background: linear-gradient(135deg, rgba(245, 238, 214, 0.78), rgba(242, 244, 233, 1));
+  padding: 3rem 2rem 2.75rem;
+  text-align: center;
+  border-bottom: 1px solid var(--gold);
+  position: relative;
+}
+
+.title-page-header::after {
+  content: '';
+  display: block;
+  width: 180px;
+  height: 1px;
+  margin: 1.5rem auto 0;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+}
+
+.title-page-header .page-header-eyebrow {
+  color: var(--gold);
+  margin-bottom: 0.55rem;
+}
+
+.title-page-header .page-header-title {
+  color: var(--green);
+  font-size: clamp(1.45rem, 3.5vw, 2.1rem);
+  font-weight: 600;
+}
+
+.title-page-header .page-header-sub {
+  color: rgba(47, 47, 47, 0.68);
+  margin-top: 0.625rem;
+}
+
 /* ─── Layout ─────────────────────────────────────────── */
 main { flex: 1; }
 
@@ -288,10 +322,11 @@ p:last-child { margin-bottom: 0; }
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 5.5rem 2rem 4.5rem;
-  background:
+  padding: 3.5rem 2rem 3.5rem;
+  background: linear-gradient(135deg, rgba(245, 238, 214, 0.78), rgba(242, 244, 233, 1));
+  /* background:
     radial-gradient(ellipse at 50% 0%, rgba(31,59,46,0.08) 0%, transparent 65%),
-    var(--ivory);
+    var(--ivory); */
   border-bottom: 2px solid var(--gold);
 }
 
@@ -299,7 +334,7 @@ p:last-child { margin-bottom: 0; }
   width: clamp(190px, 26vw, 280px);
   height: clamp(190px, 26vw, 280px);
   object-fit: contain;
-  margin-bottom: 2.75rem;
+  margin-bottom: 0.75rem;
   filter: drop-shadow(0 6px 24px rgba(31, 59, 46, 0.18));
 }
 
@@ -1343,29 +1378,44 @@ p:last-child { margin-bottom: 0; }
 .landscape-banner {
   position: relative;
   overflow: hidden;
-  border-bottom: 2px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
   line-height: 0;
 }
 
 .landscape-banner-img {
   width: 100%;
-  height: clamp(200px, 32vw, 440px);
+  height: clamp(220px, 28vw, 360px);
   object-fit: cover;
   object-position: center 42%;
   display: block;
-  opacity: 0.88;
+  opacity: 0.92;
+}
+
+.landscape-banner--about .landscape-banner-img {
+  object-position: center 48%;
+}
+
+.landscape-banner--field-notes .landscape-banner-img {
+  object-position: center 52%;
+}
+
+.landscape-banner--academic-affairs .landscape-banner-img {
+  object-position: center 52%;
 }
 
 .landscape-banner-caption {
-  position: absolute;
-  bottom: 0.75rem;
-  right: 1rem;
+  min-height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.45rem 1.25rem;
   font-family: var(--font-display);
-  font-size: 0.58rem;
-  letter-spacing: 0.2em;
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(242,244,233,0.75);
-  text-shadow: 0 1px 4px rgba(0,0,0,0.45);
+  color: var(--charcoal);
+  background: var(--parchment);
+  border-bottom: 1px solid rgba(184, 155, 90, 0.55);
 }
 
 /* ─── Announcements Section ──────────────────────────── */
