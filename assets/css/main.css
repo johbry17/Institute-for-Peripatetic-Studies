@@ -2121,11 +2121,17 @@ a.field-note-entry-title:hover { color: var(--gold); }
 /* Image-based divider; replaces the text ★ ★ ★ ornament */
 .section-ornament-img {
   display: block;
-  height: 48px;
+  height: 64px;
   width: auto;
   margin: 2rem auto;
   opacity: 0.65;
   filter: sepia(20%) saturate(0.6);
+}
+
+.section-ornament-img-big {
+  max-height: 256px; 
+  object-fit: scale-down;
+  margin: 0 auto !important;
 }
 
 /* ─── Degree card corner ornaments ───────────────────── */
@@ -2175,7 +2181,6 @@ a.field-note-entry-title:hover { color: var(--gold); }
 @media (max-width: 540px) {
   .field-card-fields-row { grid-template-columns: 1fr; }
   .marginal-ornament { display: none; }
-  .section-ornament-img { height: 36px; }
 }
 
 /* ─── Field Card: print ──────────────────────────────── */
