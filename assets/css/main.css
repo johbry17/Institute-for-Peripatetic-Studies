@@ -2072,9 +2072,92 @@ a.field-note-entry-title:hover { color: var(--gold); }
   cursor: default;
 }
 
+/* ─── Wide editorial figure ─────────────────────────── */
+/* Full content-width framed image with caption; use inside page-content */
+.wide-figure {
+  margin: 2.5rem 0;
+  border: 1px solid var(--gold);
+  padding: 0.5rem;
+  background: white;
+}
+
+.wide-figure img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  display: block;
+  filter: sepia(12%) contrast(1.03);
+}
+
+.wide-figure figcaption {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--charcoal);
+  opacity: 0.5;
+  padding: 0.5rem 0.25rem 0.25rem;
+  text-align: center;
+}
+
+/* ─── Marginal ornament ──────────────────────────────── */
+/* Small illustrated accent floating in text flow;
+   pulled into the outer margin on wide viewports */
+.marginal-ornament {
+  float: right;
+  width: 72px;
+  height: auto;
+  margin: 0.25rem 0 1.5rem 2rem;
+  opacity: 0.5;
+  filter: sepia(25%) saturate(0.6);
+}
+
+.marginal-ornament--left {
+  float: left;
+  margin: 0.25rem 2rem 1.5rem 0;
+}
+
+/* ─── Section ornament image ─────────────────────────── */
+/* Image-based divider; replaces the text ★ ★ ★ ornament */
+.section-ornament-img {
+  display: block;
+  height: 48px;
+  width: auto;
+  margin: 2rem auto;
+  opacity: 0.65;
+  filter: sepia(20%) saturate(0.6);
+}
+
+/* ─── Degree card corner ornaments ───────────────────── */
+.degree-card-corner {
+  position: absolute;
+  width: 36px;
+  height: auto;
+  opacity: 0.42;
+  pointer-events: none;
+  filter: sepia(10%);
+}
+
+.degree-card-corner--tl { top: 7px; left: 7px; }
+.degree-card-corner--tr { top: 7px; right: 7px; }
+
 /* .about-aside and .affairs-aside clear to block at 760px — see responsive block above */
 
 /* ─── Responsive: enrichment ─────────────────────────── */
+@media (min-width: 1060px) {
+  /* On wide viewports, pull marginal ornaments into the outer margin space */
+  .page-content--narrow .marginal-ornament {
+    width: 80px;
+    margin-right: -104px;
+    margin-left: 1.25rem;
+  }
+  .page-content--narrow .marginal-ornament--left {
+    width: 80px;
+    margin-left: -104px;
+    margin-right: 1.25rem;
+  }
+}
+
 @media (max-width: 760px) {
   .featured-note-inner { grid-template-columns: 1fr; }
   .field-card-body { grid-template-columns: 1fr; }
@@ -2091,6 +2174,8 @@ a.field-note-entry-title:hover { color: var(--gold); }
 
 @media (max-width: 540px) {
   .field-card-fields-row { grid-template-columns: 1fr; }
+  .marginal-ornament { display: none; }
+  .section-ornament-img { height: 36px; }
 }
 
 /* ─── Field Card: print ──────────────────────────────── */
